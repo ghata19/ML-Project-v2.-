@@ -1,0 +1,254 @@
+{
+  "cluster_0": {
+    "size": 1775,
+    "n_bankrupt": 12,
+    "bankruptcy_rate": 0.0067605633802816905,
+    "distinctive": [
+      {
+        "feature": "Quick Assets/Total Assets",
+        "z_score": -0.6635052141722678,
+        "cluster_mean_raw": 0.2660168757701408,
+        "global_mean_raw": 0.39981825504460133,
+        "direction": "below"
+      },
+      {
+        "feature": "Current Liability to Assets",
+        "z_score": -0.5408539331408777,
+        "cluster_mean_raw": 0.06314063940676055,
+        "global_mean_raw": 0.09049123376666092,
+        "direction": "below"
+      },
+      {
+        "feature": "Total debt/Total net worth",
+        "z_score": -0.41790647292728,
+        "cluster_mean_raw": 0.004770882430985915,
+        "global_mean_raw": 5044601.351162426,
+        "direction": "below"
+      },
+      {
+        "feature": "Cash/Total Assets",
+        "z_score": -0.373006205844772,
+        "cluster_mean_raw": 0.07278815397577464,
+        "global_mean_raw": 0.12463149911589462,
+        "direction": "below"
+      },
+      {
+        "feature": "Debt ratio %",
+        "z_score": -0.37179428420149907,
+        "cluster_mean_raw": 0.09293098859605634,
+        "global_mean_raw": 0.11311211735388325,
+        "direction": "below"
+      },
+      {
+        "feature": "Inventory and accounts receivable/Net value",
+        "z_score": -0.37110112298620174,
+        "cluster_mean_raw": 0.3982524352332394,
+        "global_mean_raw": 0.40231003889891503,
+        "direction": "below"
+      },
+      {
+        "feature": "Working Capital to Total Assets",
+        "z_score": -0.32746946837290936,
+        "cluster_mean_raw": 0.7942891005774647,
+        "global_mean_raw": 0.8137240819739969,
+        "direction": "below"
+      },
+      {
+        "feature": "Total expense/Assets",
+        "z_score": -0.3259342581410306,
+        "cluster_mean_raw": 0.021024056880563382,
+        "global_mean_raw": 0.02908467089857069,
+        "direction": "below"
+      }
+    ]
+  },
+  "cluster_1": {
+    "size": 1658,
+    "n_bankrupt": 9,
+    "bankruptcy_rate": 0.005428226779252111,
+    "distinctive": [
+      {
+        "feature": "Tax rate (A)",
+        "z_score": 0.5922145643341052,
+        "cluster_mean_raw": 0.1981194406489747,
+        "global_mean_raw": 0.11536090919028759,
+        "direction": "above"
+      },
+      {
+        "feature": "ROA(C) before interest and depreciation before interest",
+        "z_score": 0.4363914199680987,
+        "cluster_mean_raw": 0.5319499941170084,
+        "global_mean_raw": 0.5054161179030481,
+        "direction": "above"
+      },
+      {
+        "feature": "ROA(A) before interest and % after tax",
+        "z_score": 0.43201101186736496,
+        "cluster_mean_raw": 0.5872520972973462,
+        "global_mean_raw": 0.5588929169628034,
+        "direction": "above"
+      },
+      {
+        "feature": "Persistent EPS in the Last Four Seasons",
+        "z_score": 0.38818066226103976,
+        "cluster_mean_raw": 0.24219198791797344,
+        "global_mean_raw": 0.22895868927277424,
+        "direction": "above"
+      },
+      {
+        "feature": "Retained Earnings to Total Assets",
+        "z_score": 0.3691667013228388,
+        "cluster_mean_raw": 0.9432063902605549,
+        "global_mean_raw": 0.9350542169507491,
+        "direction": "above"
+      },
+      {
+        "feature": "Operating Profit Per Share (Yuan \u00a5)",
+        "z_score": 0.3572828517695186,
+        "cluster_mean_raw": 0.11950531331121833,
+        "global_mean_raw": 0.10919526393456173,
+        "direction": "above"
+      },
+      {
+        "feature": "Quick Assets/Total Assets",
+        "z_score": 0.3120157486871151,
+        "cluster_mean_raw": 0.4627388420090471,
+        "global_mean_raw": 0.39981825504460133,
+        "direction": "above"
+      },
+      {
+        "feature": "Equity to Liability",
+        "z_score": -0.3011185364469075,
+        "cluster_mean_raw": 0.03296866806393245,
+        "global_mean_raw": 0.04773610813208197,
+        "direction": "below"
+      }
+    ]
+  },
+  "cluster_2": {
+    "size": 1365,
+    "n_bankrupt": 175,
+    "bankruptcy_rate": 0.1282051282051282,
+    "distinctive": [
+      {
+        "feature": "Total debt/Total net worth",
+        "z_score": 1.1250481212369343,
+        "cluster_mean_raw": 347252.76453609456,
+        "global_mean_raw": 5044601.351162426,
+        "direction": "above"
+      },
+      {
+        "feature": "Debt ratio %",
+        "z_score": 1.0723227215736915,
+        "cluster_mean_raw": 0.17131818407838828,
+        "global_mean_raw": 0.11311211735388325,
+        "direction": "above"
+      },
+      {
+        "feature": "Current Liability to Assets",
+        "z_score": 0.9954966281885559,
+        "cluster_mean_raw": 0.14083278218827838,
+        "global_mean_raw": 0.09049123376666092,
+        "direction": "above"
+      },
+      {
+        "feature": "ROA(A) before interest and % after tax",
+        "z_score": -0.8638461609841664,
+        "cluster_mean_raw": 0.5021861007296704,
+        "global_mean_raw": 0.5588929169628034,
+        "direction": "below"
+      },
+      {
+        "feature": "ROA(C) before interest and depreciation before interest",
+        "z_score": -0.8575000271432418,
+        "cluster_mean_raw": 0.45327760524542127,
+        "global_mean_raw": 0.5054161179030481,
+        "direction": "below"
+      },
+      {
+        "feature": "Retained Earnings to Total Assets",
+        "z_score": -0.8246534622055782,
+        "cluster_mean_raw": 0.9168436960117216,
+        "global_mean_raw": 0.9350542169507491,
+        "direction": "below"
+      },
+      {
+        "feature": "Working Capital to Total Assets",
+        "z_score": -0.6881722139010189,
+        "cluster_mean_raw": 0.7728817578293041,
+        "global_mean_raw": 0.8137240819739969,
+        "direction": "below"
+      },
+      {
+        "feature": "CFO to Assets",
+        "z_score": -0.6740085877619912,
+        "cluster_mean_raw": 0.5544931347758242,
+        "global_mean_raw": 0.5935233882817289,
+        "direction": "below"
+      }
+    ]
+  },
+  "cluster_3": {
+    "size": 1009,
+    "n_bankrupt": 2,
+    "bankruptcy_rate": 0.0019821605550049554,
+    "distinctive": [
+      {
+        "feature": "Current Ratio",
+        "z_score": 1.5508215593631538,
+        "cluster_mean_raw": 0.03602822660951437,
+        "global_mean_raw": 473566.40044392954,
+        "direction": "above"
+      },
+      {
+        "feature": "Quick Ratio",
+        "z_score": 1.5350239538395885,
+        "cluster_mean_raw": 0.029296573861248763,
+        "global_mean_raw": 7527122.449556837,
+        "direction": "above"
+      },
+      {
+        "feature": "Cash/Total Assets",
+        "z_score": 1.3791435364158051,
+        "cluster_mean_raw": 0.31631574789197225,
+        "global_mean_raw": 0.12463149911589462,
+        "direction": "above"
+      },
+      {
+        "feature": "Working Capital to Total Assets",
+        "z_score": 1.2973950650636998,
+        "cluster_mean_raw": 0.8907231655183351,
+        "global_mean_raw": 0.8137240819739969,
+        "direction": "above"
+      },
+      {
+        "feature": "Equity to Liability",
+        "z_score": 1.1361104760636125,
+        "cluster_mean_raw": 0.1034531807641229,
+        "global_mean_raw": 0.04773610813208197,
+        "direction": "above"
+      },
+      {
+        "feature": "Debt ratio %",
+        "z_score": -1.1113307564519173,
+        "cluster_mean_raw": 0.05278868033102082,
+        "global_mean_raw": 0.11311211735388325,
+        "direction": "below"
+      },
+      {
+        "feature": "Quick Assets/Total Assets",
+        "z_score": 0.9345352167235625,
+        "cluster_mean_raw": 0.5882751025678891,
+        "global_mean_raw": 0.39981825504460133,
+        "direction": "above"
+      },
+      {
+        "feature": "Current Liability to Assets",
+        "z_score": -0.8453824972196888,
+        "cluster_mean_raw": 0.04774084897026759,
+        "global_mean_raw": 0.09049123376666092,
+        "direction": "below"
+      }
+    ]
+  }
+}

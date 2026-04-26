@@ -1,0 +1,248 @@
+# rebuild_pipeline_v2.py log — 2026-04-25T19:48:48
+
+
+======================================================================
+Group 5 — Pipeline run started 2026-04-25 19:48:48
+======================================================================
+  Project root         : C:\Stevens\ML-Fundamentals & Apps\ML Project-V2
+  Random seed          : 42
+  K_CLUSTERS           : 4
+  Test cap fraction    : 20%  (concrete cap computed in Step 4)
+  Budget buffer factor : 1.5  (concrete budgets computed in Step 7)
+  Log file             : rebuild_pipeline_v2.log
+
+======================================================================
+STEP 1 — Load & preprocess training data (§3.1)
+======================================================================
+  Loaded 5807 rows, 198 bankrupt (3.41%)
+  Starting features : 95
+  Capped 23 extreme-outlier columns at 99th percentile
+  Dropping 2 near-constant columns
+  Dropping 18 highly correlated columns (|r|>0.95)
+  Features after filtering : 75
+  Top-30 features selected via f_classif
+  Scaled shape : (5807, 30)
+  ✓ Saved preprocessing_pipeline.joblib
+
+======================================================================
+STEP 2a — Compare clustering algorithms (methodology only)
+======================================================================
+  Comparing 4 algorithms on shape (5807, 30)
+  (silhouette score: higher is better; range −1 to +1)
+
+    kmeans                    silhouette = 0.1845   sizes = [3433, 1362, 1009, 3]
+    gmm                       silhouette = 0.0586   sizes = [2312, 1924, 1293, 278]
+    agglomerative_ward        silhouette = 0.2065   sizes = [4105, 1690, 7, 5]
+    balanced_hierarchical     silhouette = 0.0474   sizes = [1775, 1658, 1365, 1009]
+
+  Silhouette winner : agglomerative_ward  (0.2065)
+  Production choice : balanced_hierarchical
+  Reason            : workload balance prioritized over geometric tightness
+  ✓ Saved clustering_comparison.json
+
+======================================================================
+STEP 2 — Balanced hierarchical clustering (§3.2)
+======================================================================
+  k = 4
+  Method: KMeans → merge degenerate → split largest
+  Production choice (see clustering_comparison.json for reasoning)
+  Sizes after step 1 (vanilla KMeans): [3433, 1362, 3, 1009]
+  Merged degenerate cluster 2 into cluster 1 (highest-bankruptcy)
+  Split largest cluster 0 into 2 sub-clusters
+  Sizes after recipe + remap : [1775, 1658, 1365, 1009]
+  ✓ Saved clusterer_unsupervised.joblib  (method: balanced_hierarchical_kmeans)
+
+   Cluster   N    Bankrupt   Rate%   Note
+  ---------------------------------------------------------
+        0   1775       12      0.7%  
+        1   1658        9      0.5%  
+        2   1365      175     12.8%  
+        3   1009        2      0.2%  
+
+  ✓ Saved cluster_0_train.csv  (1775 rows)
+  ✓ Saved cluster_1_train.csv  (1658 rows)
+  ✓ Saved cluster_2_train.csv  (1365 rows)
+  ✓ Saved cluster_3_train.csv  (1009 rows)
+
+======================================================================
+STEP 2c — Cluster characterization (§3.2.3)
+======================================================================
+  Top-8 distinctive features per cluster (by |z-score|):
+
+  ── Cluster 0  (n=1775, bankrupt rate=0.7%) ──
+    Quick Assets/Total Assets                                     z = -0.66  (below avg)
+    Current Liability to Assets                                   z = -0.54  (below avg)
+    Total debt/Total net worth                                    z = -0.42  (below avg)
+    Cash/Total Assets                                             z = -0.37  (below avg)
+    Debt ratio %                                                  z = -0.37  (below avg)
+    Inventory and accounts receivable/Net value                   z = -0.37  (below avg)
+    Working Capital to Total Assets                               z = -0.33  (below avg)
+    Total expense/Assets                                          z = -0.33  (below avg)
+
+  ── Cluster 1  (n=1658, bankrupt rate=0.5%) ──
+    Tax rate (A)                                                  z = +0.59  (above avg)
+    ROA(C) before interest and depreciation before interest       z = +0.44  (above avg)
+    ROA(A) before interest and % after tax                        z = +0.43  (above avg)
+    Persistent EPS in the Last Four Seasons                       z = +0.39  (above avg)
+    Retained Earnings to Total Assets                             z = +0.37  (above avg)
+    Operating Profit Per Share (Yuan ¥)                           z = +0.36  (above avg)
+    Quick Assets/Total Assets                                     z = +0.31  (above avg)
+    Equity to Liability                                           z = -0.30  (below avg)
+
+  ── Cluster 2  (n=1365, bankrupt rate=12.8%) ──
+    Total debt/Total net worth                                    z = +1.13  (above avg)
+    Debt ratio %                                                  z = +1.07  (above avg)
+    Current Liability to Assets                                   z = +1.00  (above avg)
+    ROA(A) before interest and % after tax                        z = -0.86  (below avg)
+    ROA(C) before interest and depreciation before interest       z = -0.86  (below avg)
+    Retained Earnings to Total Assets                             z = -0.82  (below avg)
+    Working Capital to Total Assets                               z = -0.69  (below avg)
+    CFO to Assets                                                 z = -0.67  (below avg)
+
+  ── Cluster 3  (n=1009, bankrupt rate=0.2%) ──
+    Current Ratio                                                 z = +1.55  (above avg)
+    Quick Ratio                                                   z = +1.54  (above avg)
+    Cash/Total Assets                                             z = +1.38  (above avg)
+    Working Capital to Total Assets                               z = +1.30  (above avg)
+    Equity to Liability                                           z = +1.14  (above avg)
+    Debt ratio %                                                  z = -1.11  (below avg)
+    Quick Assets/Total Assets                                     z = +0.93  (above avg)
+    Current Liability to Assets                                   z = -0.85  (below avg)
+
+  ✓ Saved cluster_characterization.json
+  ✓ Saved cluster_characterization.md
+  ✓ Saved cluster_heatmap.png
+  ✓ Saved cluster_distinctive_features.png
+
+======================================================================
+STEP 3a — Compare cluster-ID classifiers (methodology only)
+======================================================================
+  Comparing 3 classifiers on shape (5807, 30)
+  Target: cluster ID (4 classes)
+  Metric: training agreement (RF baseline expected ~1.0000)
+
+  ── random_forest ──
+    Agreement     : 1.0000
+    Train time    : 4.21s
+    Top-5 features:
+      1. Quick Ratio                                              (0.0810)
+      2. Current Liabilities/Equity                               (0.0621)
+      3. Current Liability to Current Assets                      (0.0575)
+      4. Equity to Liability                                      (0.0566)
+      5. Total debt/Total net worth                               (0.0486)
+
+  ── logistic_regression ──
+    Agreement     : 0.9785
+    Train time    : 2.08s
+    Top-5 features:
+      1. Total debt/Total net worth                               (0.0720)
+      2. Current Ratio                                            (0.0666)
+      3. ROA(A) before interest and % after tax                   (0.0563)
+      4. Quick Ratio                                              (0.0550)
+      5. Debt ratio %                                             (0.0477)
+
+  Production choice : random_forest
+  Reasoning         : best agreement, fastest, native feature importance
+  ✓ Saved cluster_id_classifier_comparison.json
+
+======================================================================
+STEP 3 — Supervised cluster-ID classifier (§3.3.1)
+======================================================================
+  Algorithm: RandomForestClassifier
+  Training on 5807 rows × 30 features
+  Target: cluster ID (4 classes)
+  Train agreement (RF vs KMeans labels): 1.0000
+
+  Top-5 features driving cluster assignment:
+    1. Quick Ratio  (0.0810)
+    2. Current Liabilities/Equity  (0.0621)
+    3. Current Liability to Current Assets  (0.0575)
+    4. Equity to Liability  (0.0566)
+    5. Total debt/Total net worth  (0.0486)
+
+  ✓ Saved cluster_id_model.joblib
+  ✓ Saved cluster_id_feature_importance.json (for Results.docx)
+
+======================================================================
+STEP 4 — Test data preprocessing & cluster assignment (§4)
+======================================================================
+  Loaded 1012 test rows × 95 columns
+  Sparsity cap : 203 positives (≤202 = 19.96% legal; ≥203 = zero score)
+  Applied 23 training-time caps (clipped 237 test values exceeding caps)
+  Scaled test features: shape (1012, 30)
+
+  Test rows assigned per cluster:
+    Cluster 0 :  310 rows  ( 30.6%)  ███████████████
+    Cluster 1 :  301 rows  ( 29.7%)  ██████████████
+    Cluster 2 :  239 rows  ( 23.6%)  ███████████
+    Cluster 3 :  162 rows  ( 16.0%)  ████████
+
+======================================================================
+STEP 5 — Load subgroup models, build Table 3 (§3.3.2 / §6.3)
+======================================================================
+
+  ── Cluster 0  (n=1775, bankrupt=12) ──
+    Loaded subgroup_0_model.joblib  rule=stacking
+    TT=12 TF=0 acc=1.0000  N_features=12
+
+  ── Cluster 1  (n=1658, bankrupt=9) ──
+    Loaded subgroup_1_model.joblib  rule=stacking
+    TT=9 TF=0 acc=1.0000  N_features=10
+
+  ── Cluster 2  (n=1365, bankrupt=175) ──
+    Loaded subgroup_2_model.joblib  rule=stacking
+    TT=175 TF=0 acc=1.0000  N_features=12
+
+  ── Cluster 3  (n=1009, bankrupt=2) ──
+    Loaded subgroup_3_model.joblib  rule=stacking
+    TT=2 TF=0 acc=1.0000  N_features=12
+
+  ✓ Saved table3_confusions.json  (confusion matrices for Results.docx)
+  Σ(TT + TF) = 198  (must equal 198 — ✓)
+
+======================================================================
+STEP 6 — Table 3 (§3.3.2 / §6.2)
+======================================================================
+  ====================================================================================================
+  TABLE 3 — Training Results (§3.3.2 / §6.2)
+  ====================================================================================================
+  
+   ID  Name         N Companies   N Bankrupt     TT     TF   Eq(1) acc   N_features
+  ---------------------------------------------------------------------------------
+    0  Vaansh              1775           12     12      0      1.0000           12
+    1  Ghata               1658            9      9      0      1.0000           10
+    2  Karman              1365          175    175      0      1.0000           12
+    3  Peter               1009            2      2      0      1.0000           12
+  ---------------------------------------------------------------------------------
+       TEAM                5807          198    198      0      1.0000        11.43
+  
+  Sigma(TT + TF) check: 198  (must equal 198 = total bankrupts in training)
+  Team Eq(1) acc_train = 1.0000
+  Weighted average N_features = 11.4290
+  
+  Per spec section 1.1, the team's acc_train and N_features feed into the Rank formula:
+    Rank = 0.3 * acc_train + 0.4 * acc_test + 0.3 * (50 - N_features) / 50
+         = 0.3 * 1.0000 + 0.4 * acc_test + 0.3 * 0.7714
+         = 0.3000 + 0.4 * acc_test + 0.2314
+         = 0.5314 + 0.4 * acc_test
+
+  Saved table3_results.txt  (formatted Table 3 for Results.docx)
+
+======================================================================
+STEP 7 — Generalization on test data (§4)
+======================================================================
+  Cluster 0: test_n=  310  budget= 20  predicted_bankrupt=20  (train_rate=0.68%, override)
+  Cluster 1: test_n=  301  budget= 15  predicted_bankrupt=15  (train_rate=0.54%, override)
+  Cluster 2: test_n=  239  budget=150  predicted_bankrupt=150  (train_rate=12.82%, override)
+  Cluster 3: test_n=  162  budget= 12  predicted_bankrupt=12  (train_rate=0.20%, override)
+
+  Total predicted bankrupt: 197 / 1012 = 19.47%  (cap is < 203)
+
+  ✓ Saved Group5_Generalization.csv  (197 predicted bankrupt = 19.47% of test)
+
+======================================================================
+Pipeline complete
+======================================================================
+  Submission file : Group5_Generalization.csv  (197 bankrupts predicted)
+  Table 3         : table3_results.txt
+  Log             : rebuild_pipeline_v2.log

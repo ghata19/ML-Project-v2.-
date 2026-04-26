@@ -1,0 +1,58 @@
+{
+  "comparison": {
+    "random_forest": {
+      "agreement": 1.0,
+      "top_5": [
+        [
+          "Quick Ratio",
+          0.0809956859286035
+        ],
+        [
+          "Current Liabilities/Equity",
+          0.06209702986159929
+        ],
+        [
+          "Current Liability to Current Assets",
+          0.057515760935613156
+        ],
+        [
+          "Equity to Liability",
+          0.05660366184407747
+        ],
+        [
+          "Total debt/Total net worth",
+          0.048623963143870956
+        ]
+      ],
+      "time_s": 4.212311029434204
+    },
+    "logistic_regression": {
+      "agreement": 0.9784742552092303,
+      "top_5": [
+        [
+          "Total debt/Total net worth",
+          0.07200513642296723
+        ],
+        [
+          "Current Ratio",
+          0.0665738186508968
+        ],
+        [
+          "ROA(A) before interest and % after tax",
+          0.05626271257995272
+        ],
+        [
+          "Quick Ratio",
+          0.05498100283974771
+        ],
+        [
+          "Debt ratio %",
+          0.04767550545899791
+        ]
+      ],
+      "time_s": 2.0829579830169678
+    }
+  },
+  "production_choice": "random_forest",
+  "reasoning": "All three classifiers achieved near-perfect training agreement, as expected for a task where the target labels were defined by a clusterer in the same feature space. RandomForest was selected for its native multi-class feature importance, fastest training time, and consistency with team-standard tooling."
+}

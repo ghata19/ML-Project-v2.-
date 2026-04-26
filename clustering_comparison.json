@@ -1,0 +1,9 @@
+{
+  "kmeans": 0.1844785646075376,
+  "gmm": 0.058635520660465935,
+  "agglomerative_ward": 0.20649503916829332,
+  "balanced_hierarchical": 0.047362288679349454,
+  "silhouette_winner": "agglomerative_ward",
+  "production_choice": "balanced_hierarchical",
+  "reason": "Vanilla KMeans produces a clean 3-cluster substantive split + 1 degenerate cluster, leaving only 3 modelable subgroups for 4 team members. Balanced hierarchical KMeans applies a 2-step post-processing: (1) merge the degenerate single-class cluster into the highest-bankruptcy-rate non-degenerate cluster (financially similar neighbor), (2) split the largest cluster into two work-balanced halves. Result: 4 modelable clusters with sizes ~1775/1658/1365/1009. Silhouette drops from 0.18 to 0.05 \u2014 accepted tradeoff for ensuring every team member has an assignable subgroup model."
+}

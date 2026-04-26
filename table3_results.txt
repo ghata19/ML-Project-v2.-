@@ -1,0 +1,22 @@
+====================================================================================================
+TABLE 3 — Training Results (§3.3.2 / §6.2)
+====================================================================================================
+
+ ID  Name         N Companies   N Bankrupt     TT     TF   Eq(1) acc   N_features
+---------------------------------------------------------------------------------
+  0  Vaansh              1775           12     12      0      1.0000           12
+  1  Ghata               1658            9      9      0      1.0000           10
+  2  Karman              1365          175    175      0      1.0000           12
+  3  Peter               1009            2      2      0      1.0000           12
+---------------------------------------------------------------------------------
+     TEAM                5807          198    198      0      1.0000        11.43
+
+Sigma(TT + TF) check: 198  (must equal 198 = total bankrupts in training)
+Team Eq(1) acc_train = 1.0000
+Weighted average N_features = 11.4290
+
+Per spec section 1.1, the team's acc_train and N_features feed into the Rank formula:
+  Rank = 0.3 * acc_train + 0.4 * acc_test + 0.3 * (50 - N_features) / 50
+       = 0.3 * 1.0000 + 0.4 * acc_test + 0.3 * 0.7714
+       = 0.3000 + 0.4 * acc_test + 0.2314
+       = 0.5314 + 0.4 * acc_test
